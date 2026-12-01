@@ -1,6 +1,7 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -24,7 +25,9 @@ html, body {
     padding: 0;
     width: 100%;
     height: 100%;
+
     overflow: hidden;
+
     font-family: 'Roboto', Arial, sans-serif;
     background: #f2f2f2;
     color: #333;
@@ -35,6 +38,7 @@ html, body {
 .stage {
     position: fixed;
     inset: 0;
+
     width: 100%;
     height: 100vh;
     height: 100dvh;
@@ -44,6 +48,7 @@ html, body {
     justify-content: center;
 
     overflow: hidden;
+
     padding: 26px;
 }
 
@@ -52,17 +57,17 @@ html, body {
 .page {
     width: 920px;
     height: 1531px;
+
     flex: none;
 
     background: #ffffff;
     border-radius: 20px;
+
     overflow: hidden;
 
     box-shadow: 0 4px 24px rgba(0,0,0,0.08);
 
-    transform:
-        translateY(36px)
-        scale(var(--fit-scale, 1));
+    transform: scale(var(--fit-scale, 1));
 
     transform-origin: center center;
 }
@@ -88,6 +93,7 @@ html, body {
     font-weight: 800;
 
     letter-spacing: -5.5px;
+
     white-space: nowrap;
 
     display: inline-block;
@@ -128,6 +134,7 @@ html, body {
     align-items: center;
 
     border-bottom: 1px solid #e6e6e6;
+
     background: #ffffff;
 
     font-family: 'Roboto', Arial, sans-serif;
@@ -227,17 +234,22 @@ html, body {
     html, body {
         width: 100%;
         height: auto;
+
         overflow: visible;
+
         background: #ffffff;
     }
 
     .stage {
         position: static;
+
         width: 100%;
         height: auto;
 
         display: block;
+
         padding: 0;
+
         overflow: visible;
     }
 
@@ -249,9 +261,13 @@ html, body {
 
         border-radius: 0;
         box-shadow: none;
+
         overflow: visible;
     }
+
 }
+
+/* END CSS */
 
 </style>
 </head>
@@ -265,7 +281,11 @@ html, body {
         <!-- GRASSROOTS LOGO -->
 
         <div class="brand">
-            <div class="brand-name">grassroots</div>
+
+            <div class="brand-name">
+                grassroots
+            </div>
+
         </div>
 
         <!-- HEADING -->
@@ -284,7 +304,11 @@ html, body {
             </div>
 
             <div class="row-value">
-                <span class="valid">Valid Document</span>
+
+                <span class="valid">
+                    Valid Document
+                </span>
+
             </div>
 
         </div>
@@ -326,10 +350,15 @@ html, body {
             </div>
 
             <div class="row-value">
+
                 Joined on 2024-06-25;<br>
+
                 Relieved on 2026-09-06<br>
+
                 with designation as<br>
-               MIS Executive
+
+                MIS Executive
+
             </div>
 
         </div>
@@ -354,16 +383,21 @@ html, body {
         <div class="footer">
 
             <div>
+
                 ** Cross check the above Document Generation Date with<br>
+
                 the download date mentioned in the document above the<br>
+
                 QR Code.<br>
 
                 This verification result will be published only by<br>
 
                 <strong>https://grssl.com</strong>.
+
                 Cross verify the URL domain generating<br>
 
                 the verification result.
+
             </div>
 
         </div>
@@ -372,27 +406,31 @@ html, body {
 
 </div>
 
-<!-- RESPONSIVE SCALING -->
+<!-- AUTOMATIC RESPONSIVE SCALING -->
 
 <script>
 
 function fitPage() {
 
     const stage = document.getElementById("stage");
+
     const page = document.getElementById("page");
 
     if (!stage || !page) return;
 
-    const designWidth = 920;
-    const designHeight = 1531;
+    const originalWidth = 920;
+
+    const originalHeight = 1531;
 
     const availableWidth = stage.clientWidth - 52;
-    const availableHeight = stage.clientHeight - 104;
+
+    const availableHeight = stage.clientHeight - 52;
 
     if (availableWidth <= 0 || availableHeight <= 0) return;
 
-    const scaleX = availableWidth / designWidth;
-    const scaleY = availableHeight / designHeight;
+    const scaleX = availableWidth / originalWidth;
+
+    const scaleY = availableHeight / originalHeight;
 
     const finalScale = Math.min(
         scaleX,
@@ -414,7 +452,9 @@ window.addEventListener("load", function() {
     fitPage();
 
     if (document.fonts && document.fonts.ready) {
+
         document.fonts.ready.then(fitPage);
+
     }
 
 });
