@@ -14,8 +14,6 @@
 
 <style>
 
-/* GLOBAL SETTINGS */
-
 * {
     box-sizing: border-box;
 }
@@ -49,7 +47,7 @@ html, body {
 
     overflow: hidden;
 
-    padding: 26px;
+    padding: 17px;
 }
 
 /* MAIN DOCUMENT */
@@ -68,7 +66,6 @@ html, body {
     box-shadow: 0 4px 24px rgba(0,0,0,0.08);
 
     transform: scale(var(--fit-scale, 1));
-
     transform-origin: center center;
 }
 
@@ -95,7 +92,6 @@ html, body {
     letter-spacing: -5.5px;
 
     white-space: nowrap;
-
     display: inline-block;
 }
 
@@ -234,9 +230,7 @@ html, body {
     html, body {
         width: 100%;
         height: auto;
-
         overflow: visible;
-
         background: #ffffff;
     }
 
@@ -247,7 +241,6 @@ html, body {
         height: auto;
 
         display: block;
-
         padding: 0;
 
         overflow: visible;
@@ -267,7 +260,7 @@ html, body {
 
 }
 
-/* END CSS */
+/* RESPONSIVE SCALING */
 
 </style>
 </head>
@@ -281,11 +274,9 @@ html, body {
         <!-- GRASSROOTS LOGO -->
 
         <div class="brand">
-
             <div class="brand-name">
                 grassroots
             </div>
-
         </div>
 
         <!-- HEADING -->
@@ -304,11 +295,9 @@ html, body {
             </div>
 
             <div class="row-value">
-
                 <span class="valid">
                     Valid Document
                 </span>
-
             </div>
 
         </div>
@@ -413,23 +402,19 @@ html, body {
 function fitPage() {
 
     const stage = document.getElementById("stage");
-
     const page = document.getElementById("page");
 
     if (!stage || !page) return;
 
     const originalWidth = 920;
-
     const originalHeight = 1531;
 
-    const availableWidth = stage.clientWidth - 52;
-
-    const availableHeight = stage.clientHeight - 52;
+    const availableWidth = stage.clientWidth - 34;
+    const availableHeight = stage.clientHeight - 34;
 
     if (availableWidth <= 0 || availableHeight <= 0) return;
 
     const scaleX = availableWidth / originalWidth;
-
     const scaleY = availableHeight / originalHeight;
 
     const finalScale = Math.min(
@@ -452,9 +437,7 @@ window.addEventListener("load", function() {
     fitPage();
 
     if (document.fonts && document.fonts.ready) {
-
         document.fonts.ready.then(fitPage);
-
     }
 
 });
@@ -463,12 +446,10 @@ window.addEventListener("load", function() {
 
 window.addEventListener("resize", fitPage);
 
-/* MOBILE ORIENTATION CHANGE */
+/* ORIENTATION CHANGE */
 
 window.addEventListener("orientationchange", function() {
-
     setTimeout(fitPage, 300);
-
 });
 
 /* MOBILE VIEWPORT CHANGE */
