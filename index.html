@@ -1,14 +1,12 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Document Validation Details</title>
 
-<!-- ROBOTO FONT -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -27,7 +25,6 @@ html, body {
     width: 100%;
     height: 100%;
     overflow: hidden;
-
     font-family: 'Roboto', Arial, sans-serif;
     background: #f2f2f2;
     color: #333;
@@ -38,7 +35,6 @@ html, body {
 .stage {
     position: fixed;
     inset: 0;
-
     width: 100%;
     height: 100vh;
     height: 100dvh;
@@ -48,7 +44,7 @@ html, body {
     justify-content: center;
 
     overflow: hidden;
-    padding: 0 26px;
+    padding: 26px;
 }
 
 /* MAIN DOCUMENT */
@@ -56,7 +52,6 @@ html, body {
 .page {
     width: 920px;
     height: 1531px;
-
     flex: none;
 
     background: #ffffff;
@@ -377,7 +372,7 @@ html, body {
 
 </div>
 
-<!-- AUTOMATIC PROPORTIONAL SCALING -->
+<!-- RESPONSIVE SCALING -->
 
 <script>
 
@@ -388,18 +383,20 @@ function fitPage() {
 
     if (!stage || !page) return;
 
-    page.style.setProperty("--fit-scale", "1");
-
-    const originalWidth = 920;
+    const designWidth = 920;
+    const designHeight = 1531;
 
     const availableWidth = stage.clientWidth - 52;
+    const availableHeight = stage.clientHeight - 104;
 
-    if (availableWidth <= 0) return;
+    if (availableWidth <= 0 || availableHeight <= 0) return;
 
-    /* Preserve the previously approved page size */
+    const scaleX = availableWidth / designWidth;
+    const scaleY = availableHeight / designHeight;
 
     const finalScale = Math.min(
-        (availableWidth / originalWidth) * 1.05,
+        scaleX,
+        scaleY,
         1
     );
 
@@ -429,13 +426,20 @@ window.addEventListener("resize", fitPage);
 /* MOBILE ORIENTATION CHANGE */
 
 window.addEventListener("orientationchange", function() {
+
     setTimeout(fitPage, 300);
+
 });
 
 /* MOBILE VIEWPORT CHANGE */
 
 if (window.visualViewport) {
-    window.visualViewport.addEventListener("resize", fitPage);
+
+    window.visualViewport.addEventListener(
+        "resize",
+        fitPage
+    );
+
 }
 
 </script>
